@@ -1,4 +1,4 @@
-# Bull Run 🐂
+# Market Mayhem 🤑
 
 <!-- TODO (me): write this README myself. The assignment requires it to be my own writing:
   - What the game does

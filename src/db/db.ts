@@ -12,7 +12,7 @@ let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 function getDb() {
   if (!dbPromise) {
     dbPromise = (async () => {
-      const db = await SQLite.openDatabaseAsync('bullrun.db');
+      const db = await SQLite.openDatabaseAsync('marketmayhem.db');
       await db.execAsync(`
         PRAGMA journal_mode = WAL;
         CREATE TABLE IF NOT EXISTS runs (

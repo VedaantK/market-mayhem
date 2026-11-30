@@ -14,8 +14,9 @@ export function HomeScreen() {
   return (
     <View style={{ alignItems: 'stretch', paddingTop: 30 }}>
       <Bounce>
-        <Txt style={{ fontSize: 90, textAlign: 'center' }}>🐂</Txt>
-        <Title style={{ fontSize: 56, textAlign: 'center', color: C.red }}>BULL RUN</Title>
+        <Txt style={{ fontSize: 90, textAlign: 'center' }}>🤑</Txt>
+        <Title style={{ fontSize: 50, textAlign: 'center', color: C.red, lineHeight: 54 }}>MARKET</Title>
+        <Title style={{ fontSize: 50, textAlign: 'center', color: C.purple, lineHeight: 54 }}>MAYHEM</Title>
       </Bounce>
       <Txt style={{ textAlign: 'center', fontFamily: F.semi, fontSize: 17, marginBottom: 30 }}>
         Bet. Trade. Upgrade. Survive the week.
@@ -95,7 +96,7 @@ export function StatsScreen() {
       {failed && <Panel color={C.yellow}><Txt>Couldn't read your stats from this phone. Try again later.</Txt></Panel>}
       {!stats && !failed && <Txt>Loading…</Txt>}
       {stats && finished.length === 0 && (
-        <Panel><Txt style={{ textAlign: 'center' }}>No runs yet. Go play one! 🐂</Txt></Panel>
+        <Panel><Txt style={{ textAlign: 'center' }}>No runs yet. Go play one! 🤑</Txt></Panel>
       )}
       {stats && finished.length > 0 && (
         <>

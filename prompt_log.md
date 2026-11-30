@@ -1,4 +1,4 @@
-# Prompt log: Bull Run (15-113 Project 3)
+# Prompt log: Market Mayhem (15-113 Project 3)
 
 ## Tools and models
 | Tool | Model | Used for |
@@ -48,3 +48,15 @@ Claude asked me four questions. My answers:
   - the stats showed "$-35".
 
 <!-- TODO (me): add the later prompts verbatim, which part I wrote myself, and where AI got it wrong. -->
+
+## Session 1, continued: renaming and planning my part
+
+### Prompt 3
+> yes make the public repo and push, I have an iPhone
+
+Claude created the public repo and pushed it. CI passed on the first push.
+
+### Prompt 4
+> I dont like bull run can you change it to something else. Suggest some names. I like the idea of making my own upgrades.
+
+Claude suggested Rent Is Due, Market Mayhem, Bet the House and Sunday Money. I picked **Market Mayhem**. I'm also going to design and code my own upgrades in `src/engine/upgrades.ts` as the part I own.
