@@ -47,8 +47,6 @@ Claude asked me four questions. My answers:
   - the shop spending was missing from the weekly breakdown;
   - the stats showed "$-35".
 
-
-
 ## Session 1, continued: renaming and planning my part
 
 ### Prompt 3
@@ -70,7 +68,6 @@ Claude suggested Rent Is Due, Market Mayhem, Bet the House and Sunday Money. I p
 > Give me the exact commands to type so I can test it
 
 Claude gave me the Expo Go steps. I ran the game on my iPhone.
-<!-- TODO (me): what did you think after playing it? Anything you noticed? -->
 I thought the game was really fun, I like how claude has put everything together, and I like the upgrades and design it chose.
 
 ### Prompt 7
@@ -92,7 +89,7 @@ Claude gave me steps and hints with blanks to fill in, not the finished code.
 ### Prompt 11
 > ok, is everything done. Help me write a test case now that tests the code that I wrote
 
-Claude gave me a test skeleton (the setup function plus TODO comments). I wrote the two tests.
+Claude gave me a test skeleton (the setup function plus TODO comments). I wrote the test (my final version is one test in `__tests__/hold.test.ts`).
 
 ### Prompt 12
 > ok I wrote the test, check it
@@ -107,11 +104,10 @@ Claude checked that my tests catch bugs by temporarily breaking my upgrade two w
 - the `holdBonus` field and its default in `src/engine/upgrades.ts`;
 - the `hold_bonus` upgrade entry in the same file;
 - the payout check in `finishWeek` in `src/engine/game.ts`;
-- the two tests in `__tests__/hold.test.ts`.
+- the test in `__tests__/hold.test.ts`.
 
 Claude reviewed my code and pointed out problems, but I typed the fixes.
 I had these issues in my code cryptoGainMult not found, multiplying by 0.05, missing "never sold" check, missing comma. I fixed them all
-
 
 ### Prompt 14 (late-game balance)
 > I think the game gets too easy after a certain point, and it does not scale very well. I like the first few rounds of the game, but after a while If I hit big on one round I do not even have to play lots of the weeks anymore since I already start the week so far above the weekly ammount. Can you insntead create a system where the weekly quota increases exponentially so that it gets harder as the game goes on, and also have introduce a capital gains tax so that all your earning are taxed more and more so that the problem of having tons of capital and just being able to sit on it is fixed. Test some of these ideas and find the best middle ground of them.
@@ -121,5 +117,4 @@ Claude added a capital gains tax setting and simulated 4 goal curves × 4 tax sc
 - the tax starts at 0% and rises 5% a week, capped at 50%.
 
 With these, coasting after a big week 6 lasts about 4 weeks, and weeks 1–3 are nearly unchanged.
-<!-- TODO (me): did it feel better when you played it on your phone? -->
 It was very good to play and a good combinnation of a challenge as well as having a fun premise and things to do. It felt like a phone game so that was also good.
