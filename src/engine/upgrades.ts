@@ -42,6 +42,8 @@ export interface Modifiers {
   maxLeverage: number;
   /** Survive one failed week. */
   bailout: boolean;
+  /** Percent of crypto value paid if its never sold */
+  holdBonus: number;
 }
 
 export const DEFAULT_MODIFIERS: Modifiers = {
@@ -62,6 +64,7 @@ export const DEFAULT_MODIFIERS: Modifiers = {
   stockLossRefund: 0,
   maxLeverage: 3,
   bailout: false,
+  holdBonus: 0
 };
 
 export interface UpgradeDef {
@@ -111,6 +114,8 @@ export const UPGRADES: UpgradeDef[] = [
     desc: 'Fear/Greed meter is twice as accurate and whale alerts are never fake.', apply: (m) => ({ ...m, hintNoise: m.hintNoise * 0.5, trueWhales: true }) },
   { id: 'moon_boots', name: 'Moon Boots', emoji: '🚀', rarity: 'rare', kind: 'passive', basePrice: 110, market: 'crypto',
     desc: 'Crypto gains on green days are 30% bigger.', apply: (m) => ({ ...m, cryptoGainMult: m.cryptoGainMult * 1.3 }) },
+  { id: 'hold_bonus', name: 'HOLD Bonus', emoji: '✋', rarity: 'uncommon', kind: 'passive', basePrice: 60, market: 'crypto',
+    desc: 'If you put money in crypto and never sell all week, get a bonus of 5% of its final value.', apply: (m) => ({ ...m, holdBonus: m.holdBonus + 0.05 }) },
   // ---------- passives: stocks ----------
   { id: 'analyst_coverage', name: 'Analyst Coverage', emoji: '🧐', rarity: 'uncommon', kind: 'passive', basePrice: 60, market: 'stocks',
     desc: 'Flags rumors and shows how strong each headline is.', apply: (m) => ({ ...m, analystCoverage: true }) },

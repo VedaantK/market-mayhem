@@ -432,10 +432,12 @@ export function finishWeek(prev: RunState): RunState {
   const sim = needSim(s);
   const m = mods(s);
   const target = targetFor(s);
+  let bonus = 0;
 
   // crypto auto-sells at the Saturday close
   const cryptoPnl = money(sim.cryptoOut + sim.cryptoValue - sim.cryptoIn);
   s.cash = money(s.cash + sim.cryptoValue);
+  if (m.holdBonus > 0 && sim.cryptoIn > 0 && sim.cryptoOut === 0) bonus += sim.cryptoValue * m.holdBonus;
   sim.cryptoValue = 0;
 
   // stocks settle
@@ -447,7 +449,6 @@ export function finishWeek(prev: RunState): RunState {
     stocksPnl += value - p.stake;
     worstLoss = Math.min(worstLoss, value - p.stake);
   }
-  let bonus = 0;
   if (worstLoss < 0 && m.stockLossRefund > 0) bonus += -worstLoss * m.stockLossRefund;
 
   // sports parlay bonus
