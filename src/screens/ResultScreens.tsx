@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { useGame, useRun } from '../state/GameContext';
 import { nextWeek, fmt, WeekLog } from '../engine/game';
-import { targetForWeek } from '../engine/config';
+import { targetForWeek, taxRate } from '../engine/config';
 import { Btn, Panel, Row, Title, Txt, Confetti, Bounce } from '../ui/kit';
 import { BarChart, LineChart } from '../ui/charts';
 import { signed } from '../ui/bits';
@@ -16,6 +16,7 @@ function Breakdown({ log }: { log: WeekLog }) {
     ['🪙 Crypto', log.crypto],
     ['📈 Stocks', log.stocks],
     ['🎁 Bonuses', log.bonus],
+    ['🏛️ Tax', -(log.tax ?? 0)],
     ['🛒 Shop', log.shop ?? 0],
   ];
   return (
@@ -71,7 +72,7 @@ export function ResultScreen() {
       ))}
       <Breakdown log={log} />
       <Txt style={{ textAlign: 'center', fontFamily: F.semi, marginBottom: 10 }}>
-        Next week's goal: {fmt(targetForWeek(run.week + 1))}
+        Next week's goal: {fmt(targetForWeek(run.week + 1))} · Tax: {Math.round(taxRate(run.week + 1) * 100)}% of profits
       </Txt>
       <Btn label="To the Sunday shop →" color={C.green} onPress={() => act(nextWeek)} />
     </View>

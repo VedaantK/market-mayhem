@@ -2,7 +2,7 @@ import { mulberry32, rngFor } from '../src/engine/rng';
 import { marketOdds, oddsToPayout, sentimentToDrift, pickWinner } from '../src/engine/resolve';
 import { computeModifiers } from '../src/engine/upgrades';
 import { newRun, startSim, advanceDay, setSportsBet, RunState, GameError, buyUpgrade } from '../src/engine/game';
-import { CONFIG } from '../src/engine/config';
+import { CONFIG, taxRate, targetForWeek } from '../src/engine/config';
 
 describe('seeded randomness', () => {
   it('same seed gives the same numbers and the same week', () => {
@@ -87,5 +87,31 @@ describe('the weekly loop', () => {
     expect(() => setSportsBet(s, { matchId: match.id, side: 'home', stake: 500 })).toThrow(GameError);
     expect(() => setSportsBet(s, { matchId: match.id, side: 'home', stake: 0 })).toThrow(GameError);
     expect(() => buyUpgrade({ ...s, cash: 0 }, 0)).toThrow(GameError);
+  });
+});
+
+describe('late-game scaling', () => {
+  it('tax starts at 0%, climbs each week and caps; the goal growth speeds up', () => {
+    expect(taxRate(1)).toBe(0);
+    expect(taxRate(5)).toBeGreaterThan(taxRate(3));
+    expect(taxRate(100)).toBe(CONFIG.tax.max);
+    const step = (w: number) => targetForWeek(w + 1) / targetForWeek(w);
+    expect(step(12)).toBeGreaterThan(step(4));
+  });
+
+  it('a winning week pays tax on the profit, and the result screen adds up', () => {
+    const play = (seed: number) => {
+      let s: RunState = { ...newRun(seed), week: 6, cash: 2000, weekStartCash: 2000, phase: 'bets' };
+      for (const m of s.content.sports) s = setSportsBet(s, { matchId: m.id, side: 'home', stake: 100 });
+      s = startSim(s);
+      for (let d = 0; d < CONFIG.days.length; d++) s = advanceDay(s);
+      return s.lastResult!;
+    };
+    // find a (seeded, so always the same) week where the bets made money
+    const log = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(play).find((l) => l.sports > 0)!;
+    expect(log).toBeDefined();
+    expect(log.tax).toBeGreaterThan(0);
+    expect(log.tax).toBeCloseTo(log.sports * taxRate(6), 1);
+    expect(log.startCash + log.sports + log.crypto + log.stocks + log.bonus - log.tax + log.shop).toBeCloseTo(log.endCash, 1);
   });
 });

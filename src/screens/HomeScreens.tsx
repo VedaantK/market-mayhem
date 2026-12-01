@@ -48,6 +48,7 @@ export function HelpScreen() {
   const items: [string, string][] = [
     ['☀️ Sunday', 'Buy upgrades in the shop. Passives work all the time. Items (one-use) are spent on a bet or a day. Upgrades cost cash, and cash is your score!'],
     ['🎯 The goal', `Every week has a cash goal you must hit by Saturday. It starts small and grows faster every week. Miss it and the run is over.`],
+    ['🏛️ Taxes', `Every Saturday you pay capital gains tax on the week's trading profit. It starts at 0% and goes up ${Math.round(CONFIG.tax.ramp * 100)}% a week (max ${Math.round(CONFIG.tax.max * 100)}%), so one lucky week can't carry you forever. Losing weeks pay no tax.`],
     ['🏈 Sports', 'Pick a team and a stake. The odds are what the market thinks, but the stats (form, injuries, home field) tell you who is really better.'],
     ['🪙 Crypto', `Unlocks at ${fmt(CONFIG.unlock.crypto)}. A hidden mood (bull, chop or bear) moves the coin. The Fear & Greed meter and whale alerts hint at it. Buy and sell each day.`],
     ['📈 Stocks', `Unlocks at ${fmt(CONFIG.unlock.stocks)}. Headlines push sectors up or down, but not always! Go long if you think a stock rises, short if it falls. Leverage multiplies everything.`],

@@ -47,7 +47,7 @@ Claude asked me four questions. My answers:
   - the shop spending was missing from the weekly breakdown;
   - the stats showed "$-35".
 
-<!-- TODO (me): add the later prompts verbatim, which part I wrote myself, and where AI got it wrong. -->
+
 
 ## Session 1, continued: renaming and planning my part
 
@@ -60,3 +60,66 @@ Claude created the public repo and pushed it. CI passed on the first push.
 > I dont like bull run can you change it to something else. Suggest some names. I like the idea of making my own upgrades.
 
 Claude suggested Rent Is Due, Market Mayhem, Bet the House and Sunday Money. I picked **Market Mayhem**. I'm also going to design and code my own upgrades in `src/engine/upgrades.ts` as the part I own.
+
+## Session 2: Tue 12/1: testing on my phone and coding my part
+
+### Prompt 5
+> Is everything pushed to the public repo. List out everything I have to do myself now
+
+### Prompt 6
+> Give me the exact commands to type so I can test it
+
+Claude gave me the Expo Go steps. I ran the game on my iPhone.
+<!-- TODO (me): what did you think after playing it? Anything you noticed? -->
+I thought the game was really fun, I like how claude has put everything together, and I like the upgrades and design it chose.
+
+### Prompt 7
+> I ran it the app was pretty good and fun. Now how should I go about coding my own part that is substantial enough for credit
+
+Claude suggested a bigger "Upgrade Pack" with several new mechanics and tests.
+
+### Prompt 8 (my decision)
+> I dont need to code this much. I think I could just code 1 upgrades and it would suffice. I like the idea of the Hold bonus, I can make that. Can you  help me code it.
+
+Claude gave me steps and hints with blanks to fill in, not the finished code.
+
+### Prompt 9
+> ok I did steps 1-3, check my code, ill make my owm test sfter
+
+### Prompt 10
+> ok I fixed it, check again
+
+### Prompt 11
+> ok, is everything done. Help me write a test case now that tests the code that I wrote
+
+Claude gave me a test skeleton (the setup function plus TODO comments). I wrote the two tests.
+
+### Prompt 12
+> ok I wrote the test, check it
+
+Claude checked that my tests catch bugs by temporarily breaking my upgrade two ways. Each break made one of my tests fail.
+
+### Prompt 13
+> I am just going to push and commit at the end now. Can you update what all is left to do and write the prompts for the ReadMe and other sections so that I can just answer the questions.
+
+### What I wrote myself
+**HOLD Bonus upgrade.** If you put money into crypto and never sell during the week, you get a 5% bonus on the crypto's final value. I wrote:
+- the `holdBonus` field and its default in `src/engine/upgrades.ts`;
+- the `hold_bonus` upgrade entry in the same file;
+- the payout check in `finishWeek` in `src/engine/game.ts`;
+- the two tests in `__tests__/hold.test.ts`.
+
+Claude reviewed my code and pointed out problems, but I typed the fixes.
+I had these issues in my code cryptoGainMult not found, multiplying by 0.05, missing "never sold" check, missing comma. I fixed them all
+
+
+### Prompt 14 (late-game balance)
+> I think the game gets too easy after a certain point, and it does not scale very well. I like the first few rounds of the game, but after a while If I hit big on one round I do not even have to play lots of the weeks anymore since I already start the week so far above the weekly ammount. Can you insntead create a system where the weekly quota increases exponentially so that it gets harder as the game goes on, and also have introduce a capital gains tax so that all your earning are taxed more and more so that the problem of having tons of capital and just being able to sit on it is fixed. Test some of these ideas and find the best middle ground of them.
+
+Claude added a capital gains tax setting and simulated 4 goal curves × 4 tax schedules with bots (300 runs each). It measured how many weeks you could do nothing after tripling your money once. With the old settings, that was 9 weeks after a big week 6. Claude picked these settings:
+- the goal's weekly growth now starts at +4% and rises 2% each week, capped at +35%;
+- the tax starts at 0% and rises 5% a week, capped at 50%.
+
+With these, coasting after a big week 6 lasts about 4 weeks, and weeks 1–3 are nearly unchanged.
+<!-- TODO (me): did it feel better when you played it on your phone? -->
+It was very good to play and a good combinnation of a challenge as well as having a fun premise and things to do. It felt like a phone game so that was also good.

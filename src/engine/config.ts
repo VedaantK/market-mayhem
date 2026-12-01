@@ -8,9 +8,14 @@ export const CONFIG = {
    * maxGrowth: gentle early on, brutal later (like Balatro's blinds).
    */
   targetBase: 100,
-  startGrowth: 1.03,
-  growthRamp: 0.01,
-  maxGrowth: 1.3,
+  startGrowth: 1.02,
+  growthRamp: 0.02,
+  maxGrowth: 1.35,
+  /**
+   * Capital gains tax on each week's trading profit (sports + crypto + stocks).
+   * The rate climbs every week, so one huge win can't carry you forever.
+   */
+  tax: { start: 0, ramp: 0.05, max: 0.5 },
   /** Peak cash needed to unlock each market. */
   unlock: { sports: 0, crypto: 150, stocks: 450 },
   passiveSlots: 5,
@@ -36,4 +41,9 @@ export function targetForWeek(week: number): number {
   let t = CONFIG.targetBase;
   for (let w = 1; w <= week; w++) t *= weeklyGrowth(w);
   return Math.round(t);
+}
+
+/** Capital gains tax rate for a given week. */
+export function taxRate(week: number): number {
+  return Math.min(CONFIG.tax.max, CONFIG.tax.start + CONFIG.tax.ramp * (week - 1));
 }

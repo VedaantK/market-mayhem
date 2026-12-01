@@ -3,7 +3,7 @@
  * forward: Sunday shop -> place bets -> simulate Mon..Sat -> pass or bust.
  * No React in here, so every rule can be unit tested.
  */
-import { CONFIG, targetForWeek } from './config';
+import { CONFIG, targetForWeek, taxRate } from './config';
 import { rngFor, weightedPick, Rng } from './rng';
 import { pickWinner, positionValue, Regime } from './resolve';
 import { generateMatchups, Matchup } from './sports';
@@ -45,6 +45,8 @@ export interface WeekLog {
   crypto: number;
   stocks: number;
   bonus: number;
+  /** Capital gains tax paid (0 or positive). */
+  tax: number;
   /** Cash spent (negative) or earned selling in the shop. */
   shop: number;
   passed: boolean;
@@ -437,7 +439,8 @@ export function finishWeek(prev: RunState): RunState {
   // crypto auto-sells at the Saturday close
   const cryptoPnl = money(sim.cryptoOut + sim.cryptoValue - sim.cryptoIn);
   s.cash = money(s.cash + sim.cryptoValue);
-  if (m.holdBonus > 0 && sim.cryptoIn > 0 && sim.cryptoOut === 0) bonus += sim.cryptoValue * m.holdBonus;
+  if (m.holdBonus > 0 && sim.cryptoIn > 0 && sim.cryptoOut === 0) {
+    bonus += sim.cryptoValue * m.holdBonus;}
   sim.cryptoValue = 0;
 
   // stocks settle
@@ -460,6 +463,14 @@ export function finishWeek(prev: RunState): RunState {
   bonus = money(bonus);
   s.cash = money(s.cash + bonus);
 
+  // capital gains tax on this week's trading profit
+  const gains = sim.sportsPnl + cryptoPnl + stocksPnl;
+  const tax = gains > 0 ? money(gains * taxRate(s.week)) : 0;
+  if (tax > 0) {
+    s.cash = money(s.cash - tax);
+    sim.feed.push(`🏛️ Capital gains tax (${Math.round(taxRate(s.week) * 100)}%): -${fmt(tax)}`);
+  }
+
   let passed = s.cash >= target;
   let bailedOut = false;
   if (!passed && m.bailout) {
@@ -481,7 +492,8 @@ export function finishWeek(prev: RunState): RunState {
     crypto: cryptoPnl,
     stocks: money(stocksPnl),
     bonus,
-    shop: money(s.cash - s.weekStartCash - sim.sportsPnl - cryptoPnl - stocksPnl - bonus),
+    tax,
+    shop: money(s.cash - s.weekStartCash - sim.sportsPnl - cryptoPnl - stocksPnl - bonus + tax),
     passed,
     bailedOut,
     newlyUnlocked: s.unlocked.filter((u) => !before.includes(u)),

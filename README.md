@@ -1,13 +1,47 @@
 # Market Mayhem 🤑
 
-<!-- TODO (me): write this README myself. The assignment requires it to be my own writing:
-  - What the game does
-  - How to play
-  - Features I'm most proud of
-  - How to run it (on a phone with Expo Go)
-  - Secrets: none (no API keys, everything is local)
-  - Short summary of how I used AI, citing the AI-generated code
--->
+## What it is
+
+I was inspired by the game adventure capitalists, which takes a person form owning just one lemonade stand, and progress them through owning larger busineses and making more money. I wanted to have a 21st century twist to the game, so instead of doing things like owning small businesses, I used three of the biggest platforms that people try to make money on now days, sports betting, crypto currency and the stock market. The goal of the game is to make it as many weeks as possible, while staying over the weekly minimum.
+
+## How to play
+
+The game has a weekly upgrade premise that is meant to scale as the game goes on for longer. Your week starts on a sunday, where you are presented with a shop full of abilities and items you can buy. These are meant to help you throuought the week, but it is important to manage spending, since these cost money, so buying more of these meant that you have to make more money that week. Then once you buy your upgrades, you start of by just beig able to be a sports better. There you select your team you want to bet on and how much you want to bet on them. Once you generate more cash you unlock Crpyto, where every day of the weekly simulation you can choose to hold, sell or buy more. Finally after you make even more money, you unlock the stock market, where you can long and short certain companies in certain sectors based on news heading. Once you set your bets you go through a simulation of the week to see how each of your investmentns did, and as long as you stay over the weekly minimum you go to your next week. 
+
+## Features I'm proud of
+
+One part of the game that I thought was really good, was that each invement has some varibale of luck to it. Even if a team is heavily favored in a sports bet, or a stock has really good news behind it, the odds of that invement doing well go up, but they are never a hunndred percent, much like investments in real life. 
+
+I also like the whole upgrade menu, and I think it came out really well, since it creates a fun level of strategy where you have to consider what you currenty own and what you should buy to keep getting more money each round. 
+
+## The part I coded: HOLD Bonus
+
+I coded one of the upgrades myself which was the Hold Bonus. This upgrade is meant to increase the value of the crpyto you own, by 5% if you decide not to sell it during the week. To write this myself I had to add my own upgrade that matched the format of the others to the upgrades.ts folder and then I had to add the logic of the upgrade to the end of week logic. 
+
+Then I also wrote my own test case to test if the Hold Logic is woring, by running two versions of the same week, one with the Hold Bonus and the other one without it, to see if the bonus is really working. 
+
+## How to run it
+
+To run it you need the Expo Go app, and then once you download the repo you should be able to, using the help of an AI agent, get the commands that are needed to run the project. Then once you run those command a QR code should pop up, and once you scan that the game should load on your phone. 
+
+(AI Written)
+1. Install Node.js on the computer, and Expo Go on the phone.
+2. git clone https://github.com/VedaantK/market-mayhem, then cd market-mayhem.
+3. npm install, then npx expo start (use --tunnel if the phone won't connect).
+4. Scan the QR code with the phone's camera.
+5. npm test runs the tests.
+
+## Secrets / API keys
+
+Everything is generated on your phone and saved to the phone through SQLite. This allows for the game to run fast and quick without having to send the information to a seperate database. The SQLite allows the runs to be saved and come back to. No API keys or secrets are used.
+
+## How I used AI
+
+I used Claude Code Opus 5.5 for the whole project. All the prompts are in the prompt log.
+
+I used AI to help me brainstorm some parts of the game and also to write a majority of the code. I first had the idea of a capitalists like game that is adapted to modern days and also has upgrades, but I ran the AI in plan mode for it to flesh out the idea and figure out the intracacies of the whole thing. Then once it made its plan I skimmed over it and told it to begin creating it. It ran for a while and ended up making the project. 
+
+After the bulk of the coding was done I just asked it for some help when I was writing my own code, and also to help me ensure that each part of the submission that was needed was done. 
 
 ---
 
