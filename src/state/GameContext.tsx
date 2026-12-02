@@ -18,7 +18,7 @@ interface Ctx {
   setScreen: (s: Screen) => void;
   clearToast: () => void;
   notify: (msg: string) => void;
-  startNewRun: () => Promise<void>;
+  startNewRun: (demo?: boolean) => Promise<void>;
   continueRun: () => void;
   act: (fn: (s: RunState) => RunState) => boolean;
 }
@@ -90,9 +90,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     [persist],
   );
 
-  const startNewRun = useCallback(async () => {
+  const startNewRun = useCallback(async (demo = false) => {
     const seed = Math.floor(Math.random() * 2 ** 31);
-    const fresh = newRun(seed);
+    const fresh = newRun(seed, demo);
     try {
       runId.current = await DB.createRun(seed);
       await DB.saveRun(runId.current, fresh);

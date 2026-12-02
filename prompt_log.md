@@ -118,3 +118,8 @@ Claude added a capital gains tax setting and simulated 4 goal curves × 4 tax sc
 
 With these, coasting after a big week 6 lasts about 4 weeks, and weeks 1–3 are nearly unchanged.
 It was very good to play and a good combinnation of a challenge as well as having a fun premise and things to do. It felt like a phone game so that was also good.
+
+### Prompt 15 (demo mode for the video)
+> I dont think I need to screen share my VS code or any of the actual code but what could they mean by architecure, for the portion of the code I implmented I can just introduce and show the Hold Bouns. Can you add some way for the hold bonus to guranteed show up
+
+Claude added a hidden demo run. Long-press the 🤑 on the home screen to start a run with $160, so crypto is unlocked, and HOLD Bonus is guaranteed as the first card in the week-1 shop (`DEMO` and `newRun(seed, demo)` in `src/engine/game.ts`, plus the long-press in `HomeScreens.tsx`). Normal runs are unchanged.

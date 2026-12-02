@@ -110,7 +110,7 @@ export function GameOverScreen() {
         <LineChart width={width - 72} series={[{ values: targets, color: C.muted, dashed: true }, { values: cash, color: C.green }]} />
       </Panel>
       <Breakdown log={log} />
-      <Btn label="Try again 🔁" color={C.green} onPress={startNewRun} />
+      <Btn label="Try again 🔁" color={C.green} onPress={() => startNewRun()} />
       <Btn style={{ marginTop: 8 }} label="Home" color={C.paper} onPress={() => setScreen('home')} />
     </View>
   );

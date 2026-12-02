@@ -87,26 +87,38 @@ export function unlockedFor(peak: number): MarketId[] {
 
 // ---------------------------------------------------------------- run setup
 
-export function newRun(seed: number): RunState {
+/**
+ * Demo mode (for the video): start with enough cash to unlock crypto and put
+ * HOLD Bonus first in the week-1 shop, so it can be shown without grinding.
+ */
+export const DEMO = { cash: 160, upgradeId: 'hold_bonus' };
+
+export function newRun(seed: number, demo = false): RunState {
+  const cash = demo ? DEMO.cash : CONFIG.startingCash;
   const s: RunState = {
     seed,
     week: 1,
-    cash: CONFIG.startingCash,
-    peak: CONFIG.startingCash,
+    cash,
+    peak: cash,
     passives: [],
     actives: [],
-    unlocked: unlockedFor(CONFIG.startingCash),
+    unlocked: unlockedFor(cash),
     phase: 'shop',
     shop: { offers: [], rerolls: 0 },
     content: { sports: [], crypto: null, stocks: null },
     bets: { sports: [], cryptoStake: 0, stocks: [] },
     leakedSector: null,
-    weekStartCash: CONFIG.startingCash,
+    weekStartCash: cash,
     sim: null,
     lastResult: null,
     history: [],
   };
-  return startWeek(s);
+  const first = startWeek(s);
+  if (demo) {
+    const rest = first.shop.offers.filter((o) => o.id !== DEMO.upgradeId);
+    first.shop.offers = [{ id: DEMO.upgradeId, sold: false }, ...rest].slice(0, first.shop.offers.length);
+  }
+  return first;
 }
 
 export function startWeek(prev: RunState): RunState {

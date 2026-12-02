@@ -14,7 +14,20 @@ export function HomeScreen() {
   return (
     <View style={{ alignItems: 'stretch', paddingTop: 30 }}>
       <Bounce>
-        <Txt style={{ fontSize: 90, textAlign: 'center' }}>🤑</Txt>
+        {/* Long-press the emoji for a demo run: crypto unlocked + HOLD Bonus in the first shop. */}
+        <Txt
+          style={{ fontSize: 90, textAlign: 'center' }}
+          onLongPress={() => {
+            if (hasSave)
+              Alert.alert('Demo run?', 'Starts with crypto unlocked and HOLD Bonus in the shop. Your current run will be lost.', [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Demo run', style: 'destructive', onPress: () => startNewRun(true) },
+              ]);
+            else startNewRun(true);
+          }}
+        >
+          🤑
+        </Txt>
         <Title style={{ fontSize: 50, textAlign: 'center', color: C.red, lineHeight: 54 }}>MARKET</Title>
         <Title style={{ fontSize: 50, textAlign: 'center', color: C.purple, lineHeight: 54 }}>MAYHEM</Title>
       </Bounce>
@@ -32,7 +45,7 @@ export function HomeScreen() {
           if (hasSave)
             Alert.alert('Start over?', 'Your current run will be lost.', [
               { text: 'Cancel', style: 'cancel' },
-              { text: 'New run', style: 'destructive', onPress: startNewRun },
+              { text: 'New run', style: 'destructive', onPress: () => startNewRun() },
             ]);
           else startNewRun();
         }}
